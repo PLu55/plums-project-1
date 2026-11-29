@@ -2,8 +2,8 @@
   :plums/id "01M8KX7EZDGWR71SAZ7VN7RM34"
   :plums/meta {:plums.proj-meta/author "anonymous"
     :plums.proj-meta/created-at "2026-11-29T15:01:57"
-    :plums.proj-meta/modified-at "2026-11-29T15:01:57"
-    :plums.proj-meta/revision 0
+    :plums.proj-meta/modified-at "2026-11-29T15:02:41"
+    :plums.proj-meta/revision 1
     :plums.proj-meta/tags ()
     :plums.proj-meta/title "plums-project-1"
   }
@@ -32,7 +32,27 @@
       :kind daw
     })
     :plums.module/timeline {:tl/annots {}
-      :tl/children []
+      :tl/children [{:tl/annots {layer:name a
+          }
+          :tl/children [{:tl/annots {layer:role in
+              }
+              :tl/children [{:tl/action {:tl/kind :tl/noop
+                  }
+                  :tl/annots {}
+                  :tl/duration #plums/time {:plums.time/samples 48000
+                  }
+                  :tl/id "01M8KX8DX1A9K2D1202APZB489"
+                  :tl/kind :tl/leaf
+                }
+              ]
+              :tl/id "01M8KX8DX1A9K2D1202APZB488"
+              :tl/kind :tl/seq
+            }
+          ]
+          :tl/id "01M8KX8DX1A9K2D1202APZB48A"
+          :tl/kind :tl/par
+        }
+      ]
       :tl/id "01M8KX7EZDGWR71SAZ7VN7RM33"
       :tl/kind :tl/par
     }
