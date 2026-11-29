@@ -1,0 +1,9 @@
+/media/imported/**/*.[wW][aA][vV] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[aA][iI][fF] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[aA][iI][fF][fF] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[fF][lL][aA][cC] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[oO][gG][gG] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[cC][aA][fF] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[aA][uU] filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[wW]64 filter=lfs diff=lfs merge=lfs -text
+/media/imported/**/*.[rR][fF]64 filter=lfs diff=lfs merge=lfs -text
