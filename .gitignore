@@ -8,6 +8,7 @@
 !/behaviors/
 !/lib/
 !/data/
+!/quarantine/
 !/media/
 /media/*
 !/media/.gitkeep
@@ -25,6 +26,18 @@
 !/media/imported/**/*.[wW]64
 !/media/imported/**/*.[rR][fF]64
 /media/imported/**/.*
+/media/persistent/**
+!/media/persistent/**/
+!/media/persistent/**/*.[wW][aA][vV]
+!/media/persistent/**/*.[aA][iI][fF]
+!/media/persistent/**/*.[aA][iI][fF][fF]
+!/media/persistent/**/*.[fF][lL][aA][cC]
+!/media/persistent/**/*.[oO][gG][gG]
+!/media/persistent/**/*.[cC][aA][fF]
+!/media/persistent/**/*.[aA][uU]
+!/media/persistent/**/*.[wW]64
+!/media/persistent/**/*.[rR][fF]64
+/media/persistent/**/.*
 !/media/*/.gitkeep
 compiled/
 *~

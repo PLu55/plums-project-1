@@ -7,3 +7,12 @@
 /media/imported/**/*.[aA][uU] filter=lfs diff=lfs merge=lfs -text
 /media/imported/**/*.[wW]64 filter=lfs diff=lfs merge=lfs -text
 /media/imported/**/*.[rR][fF]64 filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[wW][aA][vV] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[aA][iI][fF] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[aA][iI][fF][fF] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[fF][lL][aA][cC] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[oO][gG][gG] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[cC][aA][fF] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[aA][uU] filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[wW]64 filter=lfs diff=lfs merge=lfs -text
+/media/persistent/**/*.[rR][fF]64 filter=lfs diff=lfs merge=lfs -text

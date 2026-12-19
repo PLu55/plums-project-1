@@ -1,23 +1,16 @@
-#lang racket
+#lang plums/base
 
-;;; It uses sound-model rw5fwhich is a random walk process and has default
+;;; It uses sound-model rw5f which is a random walk process and has default
 ;;; harmonic series slice partials.
 
-(require racket/runtime-path
-         plums/base
-         plums/midi/midi-keys
-         plums/components/component
+(require plums/midi/midi-keys
          plums/gui/ostac/ostac
          plums/gui/ostac/keyhandler
          plums/gui/ostac/surface
          plums/sound-model/repository/random-walk)
 
 (set-all-keys-color! 'magenta)
-;(set-all-keys-color! 'red)
-;(plums-init #:verbosity 10)
 
-;(define-runtime-path here ".")
-;(plums-path-set! 'proj here)
 (surface-data-directory (build-path (plums-path 'proj) "data"))
 
 ;;;................................................................... Scales ...
@@ -52,123 +45,8 @@
     (midi-channel 2)
     (keymap (make-keymap midi-keys-set-1 scale-1 fref-1))))
 
-(define (open-stage-control-start-and-load root)
-  (component-start 'open-stage-control)
-  (send (component-get 'open-stage-control)
-        when-ready
-        (thunk (sleep 0.2) (send root load))))
+(ostac-start-and-load root-1)
 
-(open-stage-control-start-and-load root-1)
-
-;;;.............................................................. key binding ...
-#|
-(require plums/base/list)
-(require racket/math
-         racket/class
-         racket/function
-         plums/base
-         plums/math
-         plums/midi/midi-keys
-         plums/components/component
-         plums/random/fbm
-         plums/sound-model
-         plums/gui/ostac
-         plums/gui/keyhandler
-         "sound-models/rw.rkt"
-         plums/gui/surface
-         ;"surface.rkt"
-         ;"wb-bind-keys.rkt"
-         )
-
-(define scale-1 '(0.0 220.0 407.0 584.0 784.0 919.0 1109.0))
-(define scale-2 
-  '(0.0 110.0 220.0 361.0 407.0 442.0 584.0 784.0 820.0 919.0 1046.0 1109.0))
-
-(define (make-keymap keys-set scale fref)
-  (flatten1
-  (for/list ((ks (in-list keys-set))
-             (oct (in-naturals)))
-    (for/list ((k (in-list ks))
-               (s (in-list scale)))
-      (list k (cent s (* fref (expt 2 oct))))))))
-
-(define keyhandler-1 (send root-1 find-child "tab-1/keyhandler"))
-(define keyhandler-2 (send root-1 find-child "tab-2/keyhandler"))
-
-;;; TODO: this should be the default case.
-(send keyhandler-1 bind-keys-2-midi alpha-keys #:channel 1)
-(send keyhandler-2 bind-keys-2-midi alpha-keys #:channel 2)
-
-#;(define sampler-1
-  (new pitched-sm-sampler%
-       (sm-proc proc1)
-       (pattern #rx"/midi/[0-9]+/1/note_(on|off)$")
-       (keymap (make-keymap  midi-keys-set-1 scale-1 55.0))))
-
-#;(define sampler-2
-  (new pitched-sm-sampler%
-       (sm-proc proc2)
-       (pattern #rx"/midi/[0-9]+/2/note_(on|off)$")
-       (keymap (make-keymap  midi-keys-set-1 scale-1 27.5))))
-
-(send keyhandler-1 bind-key #\space
-  (λ (state)
-    (send keyhandler-1 all-keys-off)
-    (send keyhandler-2 all-keys-off))
-  'tap)
-
-(send keyhandler-2 bind-key #\space
-  (λ (state)
-    (send keyhandler-1 all-keys-off)
-    (send keyhandler-2 all-keys-off))
-  'tap)
-|#
-#|
-
-(define keymap-1 (make-keymap  midi-keys-set-1 scale-1 55.0))
-
-
-
-;(send sampler-1 activate)
-
-(define sampler-2
-  (new sampler%
-       (pattern #rx"/midi/[0-9]+/2/note_(on|off)$")))
-;(send sampler-2 activate)
-
-
-
-
-(send sampler-1 bind-keys keymap)
-(sampler-bind-key-sets sampler-1 sm1 midi-keys-set-1 scale-1 55.0)
-(sampler-bind-key-sets sampler-2 sm2 midi-keys-set-1 scale-1 27.5)
-
-
-
-;;; TODO: problem that osc-listener-current is bound to #f
-;;; This is a quick fix!
-;;; Doesn't work with all-keys-off 
-
-(define ostac-port (config 'open-stage-control 'port))
-
-(define osc-listner (osc-listener-current))
-
-#;(send keyhandler-1 bind-key #\1
-      (λ (state)
-        (when (send keyhandler-1 is-active?)
-          (printf "tab-1 state: ~a~n" state)
-          (osc-send #:listener osc-listner #:port ostac-port '/root 0)
-          (send keyhandler-1 reflect-key-state)))
-      'tap)
-
-#;(send keyhandler-2 bind-key #\2
-      (λ (state)
-          (printf "tab-2 state: ~a~n" state)
-          (osc-send #:listener osc-listner #:port ostac-port '/root 1)
-          (send keyhandler-2 reflect-key-state)) 
-      'tap)
-
-|#
 #|
 ;;;.................................................................. Testing ...
 

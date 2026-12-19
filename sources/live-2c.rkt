@@ -1,4 +1,4 @@
-#lang racket
+#lang plums/base
 
 ;;; This implements the controlling of first order sound models.
 ;;;
@@ -11,7 +11,6 @@
 
 (require racket/class
          plums/components/component
-         plums/base
          plums/gui/ostac/ostac
          plums/gui/ostac/surface
          (except-in plums/gui/ostac/keyhandler alpha-keys)
@@ -19,10 +18,9 @@
          "../sound-models/rw.rkt")
 
 ;; Metering output for Maestro
-(require plums/base/maestro)
+;(require plums/base/maestro)
 
 (surface-data-directory (build-path (plums-path 'proj) "data"))
-;(plums-init #:verbosity VERBOSITY-LOW)
 
 ;;;.................................................................... Setup ...
 
@@ -72,13 +70,7 @@
 ;        (sleep 0.2)
 ;        (send root-1 load)))
 
-(define (open-stage-control-start-and-load root)
-  (component-start 'open-stage-control)
-  (send (component-get 'open-stage-control)
-        when-ready
-        (thunk (sleep 0.2) (send root load))))
-
-(open-stage-control-start-and-load root-1)
+(ostac-start-and-load root-1)
 
 ;(send (component-get 'open-stage-control) status)
 ;(define (hand-r-handler x y z)
